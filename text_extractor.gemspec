@@ -18,9 +18,12 @@ Gem::Specification.new do |spec|
   spec.executables   = spec.files.grep(%r{^exe/}) { |f| File.basename(f) }
   spec.require_paths = ["lib"]
 
-  spec.add_dependency 'rubyzip', '~> 2.3.2'
-  # Align with app ecosystem: lock Nokogiri to 1.17.x
-  spec.add_dependency 'nokogiri', '~> 1.17.2'
+  # Ranges (not pins) so the host app can take security patches: Nokogiri
+  # >= 1.19.5 is required by Rails 8.0.5.2 (via rails-html-sanitizer/loofah)
+  # and rubyzip 3.x fixes its own advisories. This gem only reads ZIP entries
+  # and parses XML with SAX, which both ranges keep compatible.
+  spec.add_dependency 'rubyzip', '>= 2.3.2', '< 4'
+  spec.add_dependency 'nokogiri', '>= 1.17.2', '< 2'
   # Support Rails/ActiveSupport 7 and 8
   spec.add_dependency 'activesupport', '>= 7.0', '< 9.0'
 
